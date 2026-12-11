@@ -1051,3 +1051,639 @@ for (int i = 0; i < names.Length; i++) {
     Console.WriteLine($"{i + 1}. {names[i]} — {scores[i]}");
 }
 ------
+13.
+
+PrintHeader();
+PrintHeader();
+Console.WriteLine("Основная часть программы");
+PrintFooter();
+
+void PrintHeader() {
+    Console.WriteLine("^_^");
+    Console.WriteLine("Лабораторная работа №13");
+    Console.WriteLine("0_0");
+}
+
+void PrintFooter() {
+    Console.WriteLine(">_<");
+    Console.WriteLine("   Конец программы");
+    Console.WriteLine("Дата формирования отчёта: 11.12.2026");
+    Console.WriteLine("X_X");
+}
+
+------
+
+void PrintStudentCard(string name, int age, string group) {
+    Console.WriteLine($"Студент: {name}, возраст: {age}, группа: {group}");
+}
+
+PrintStudentCard("Егор", 18, "ИС-21");
+PrintStudentCard("Валерия", 17, "ИС-22");
+
+------
+double CalculateScholarship(double baseAmount, double bonusPercent) {
+    return baseAmount + baseAmount * bonusPercent / 100;
+}
+
+bool IsEligibleForBonus(double averageGrade) {
+    return averageGrade >= 4.5;
+}
+
+double baseScholarship = 2000;
+double studentAverage = 4.7;
+double finalScholarship;
+
+if (IsEligibleForBonus(studentAverage)) {
+    finalScholarship = CalculateScholarship(baseScholarship, 15);
+} else {
+    finalScholarship = CalculateScholarship(baseScholarship, 0);
+}
+
+Console.WriteLine($"Итоговая стипендия: {finalScholarship}");
+------
+
+double CalculateAverageGrade(int[] grades) {
+    int sum = 0;
+    foreach (int grade in grades) {
+        sum += grade;
+    }
+    return (double)sum / grades.Length;
+}
+
+int CountFives(int[] grades) {
+    int count = 0;
+    foreach (int grade in grades) {
+        if (grade == 5) {
+            count++;
+        }
+    }
+    return count;
+}
+
+int[] grades = { 4, 5, 3, 5, 4 };
+double average = CalculateAverageGrade(grades);
+int fivesCount = CountFives(grades);
+
+Console.WriteLine($"Средний балл: {average}");
+Console.WriteLine($"Количество пятёрок: {fivesCount}");
+------
+Console.WriteLine("Начало списка");
+PrintDivider();
+Console.WriteLine("Пункт 1: Изучить методы");
+PrintDivider();
+Console.WriteLine("Пункт 2: Написать код");
+PrintDivider();
+
+void PrintDivider() {
+    Console.WriteLine("--------------------");
+}
+------
+
+int[] numbers = { 12, 45, 7, 89, 23 };
+int maxNumber = FindMax(numbers);
+Console.WriteLine($"Максимальное число в массиве: {maxNumber}");
+
+int FindMax(int[] numbers) {
+    int max = numbers[0];
+    foreach (int number in numbers) {
+        if (number > max) {
+            max = number;
+        }
+    }
+    return max;
+}
+------
+int[] data = { 10, 25, 30, 42, 55 };
+int searchTarget = 42;
+
+bool isFound = ContainsValue(data, searchTarget);
+
+if (isFound) {
+    Console.WriteLine($"Число {searchTarget} найдено в массиве.");
+} else {
+    Console.WriteLine($"Число {searchTarget} отсутствует в массиве.");
+}
+
+bool ContainsValue(int[] numbers, int target) {
+    foreach (int number in numbers) {
+        if (number == target) {
+            return true;
+        }
+    }
+    return false;
+}
+------
+14.
+
+
+Console.Write("Сколько студентов в группе? ");
+int studentsCount = int.Parse(Console.ReadLine());
+int[] grades = new int[studentsCount];
+
+for (int i = 0; i < grades.Length; i++) {
+    Console.Write($"Оценка студента {i + 1}: ");
+    grades[i] = int.Parse(Console.ReadLine());
+}
+
+int sum = 0;
+foreach (int grade in grades) {
+    Console.WriteLine(grade);
+    sum += grade;
+}
+
+double average = (double)sum / grades.Length;
+Console.WriteLine($"Средний балл группы: {average}");
+------
+int[] points = { 4, 7, 2, 9, 5 };
+
+for (int i = 0; i < points.Length; i++) {
+    if (points[i] < 10) {
+        points[i] = points[i] + 1;
+    }
+}
+
+foreach (int point in points) {
+    Console.WriteLine(point);
+}
+------
+int[] grades = { 4, 5, 3, 5, 4, 2 };
+
+for (int i = 0; i < grades.Length - 1; i++) {
+    for (int j = 0; j < grades.Length - 1 - i; j++) {
+        if (grades[j] < grades[j + 1]) {
+            int temp = grades[j];
+            grades[j] = grades[j + 1];
+            grades[j + 1] = temp;
+        }
+    }
+}
+
+foreach (int grade in grades) {
+    Console.WriteLine(grade);
+}
+------
+int[] GenerateScheduleSlots(int lessonsCount) {
+    int[] slots = new int[lessonsCount];
+    for (int i = 0; i < lessonsCount; i++) {
+        slots[i] = i + 1;
+    }
+    return slots;
+}
+
+int[] GenerateEvenSlots(int lessonsCount) {
+    int[] evenSlots = new int[lessonsCount];
+    for (int i = 0; i < lessonsCount; i++) {
+        evenSlots[i] = (i + 1) * 2;
+    }
+    return evenSlots;
+}
+
+int[] slots = GenerateScheduleSlots(6);
+foreach (int slot in slots) {
+    Console.WriteLine(slot);
+}
+
+Console.WriteLine("---");
+
+int[] evenSlots = GenerateEvenSlots(6);
+foreach (int slot in evenSlots) {
+    Console.WriteLine(slot);
+}
+------
+Console.Write("Введите число N: ");
+int n = int.Parse(Console.ReadLine());
+int[] squares = new int[n];
+
+for (int i = 0; i < n; i++) {
+    squares[i] = (i + 1) * (i + 1);
+}
+
+foreach (int square in squares) {
+    Console.WriteLine(square);
+}
+------
+int[] numbers = { 5, -3, 12, -8, 0, -1 };
+
+for (int i = 0; i < numbers.Length; i++) {
+    if (numbers[i] < 0) {
+        numbers[i] = 0;
+    }
+}
+
+foreach (int number in numbers) {
+    Console.WriteLine(number);
+}
+------
+int[] MergeArrays(int[] first, int[] second) {
+    int[] result = new int[first.Length + second.Length];
+
+    for (int i = 0; i < first.Length; i++) {
+        result[i] = first[i];
+    }
+
+    for (int i = 0; i < second.Length; i++) {
+        result[first.Length + i] = second[i];
+    }
+
+    return result;
+}
+
+int[] array1 = { 1, 2, 3 };
+int[] array2 = { 4, 5, 6, 7 };
+int[] merged = MergeArrays(array1, array2);
+
+foreach (int item in merged) {
+    Console.Write($"{item} ");
+}
+------
+string[] names = { "Алексей", "Мария", "Иван", "Елена", "Дмитрий" };
+int[] scores = { 78, 95, 84, 91, 67 };
+
+for (int i = 0; i < scores.Length - 1; i++) {
+    for (int j = 0; j < scores.Length - 1 - i; j++) {
+        if (scores[j] < scores[j + 1]) {
+            int tempScore = scores[j];
+            scores[j] = scores[j + 1];
+            scores[j + 1] = tempScore;
+            string tempName = names[j];
+            names[j] = names[j + 1];
+            names[j + 1] = tempName;
+        }
+    }
+}
+
+for (int i = 0; i < names.Length; i++) {
+    Console.WriteLine($"{i + 1}. {names[i]} — {scores[i]}");
+}
+------
+
+17.
+int[] scores = new int[7];
+
+for (int i = 0; i < scores.Length; i++)
+{
+    Console.Write($"Результат {i + 1}: ");
+    scores[i] = Convert.ToInt32(Console.ReadLine());
+}
+
+Console.WriteLine();
+Console.WriteLine(">>> Анализ результатов <<<");
+Console.WriteLine();
+Console.WriteLine($"Сумма: {SumArray(scores)}");
+Console.WriteLine($"Минимум: {FindMin(scores)}");
+Console.WriteLine($"Максимум: {FindMax(scores)}");
+Console.WriteLine($"Результатов 50 и больше: {CountAtLeast(scores, 50)}");
+Console.WriteLine();
+
+Console.Write("Какой результат найти: ");
+int target = Convert.ToInt32(Console.ReadLine());
+int foundIndex = FindIndex(scores, target);
+
+if (foundIndex == -1)
+{
+    Console.WriteLine("Результат не найден");
+}
+else
+{
+    Console.WriteLine($"Первый индекс: {foundIndex}");
+}
+
+int SumArray(int[] numbers)
+{
+    int sum = 0;
+
+    foreach (int number in numbers)
+    {
+        sum += number;
+    }
+
+    return sum;
+}
+
+int CountAtLeast(int[] numbers, int limit)
+{
+    int count = 0;
+
+    foreach (int number in numbers)
+    {
+        if (number >= limit)
+        {
+            count++;
+        }
+    }
+
+    return count;
+}
+
+int FindMax(int[] numbers)
+{
+    int max = numbers[0];
+
+    for (int i = 1; i < numbers.Length; i++)
+    {
+        if (numbers[i] > max)
+        {
+            max = numbers[i];
+        }
+    }
+
+    return max;
+}
+
+int FindMin(int[] numbers)
+{
+    int min = numbers[0];
+
+    for (int i = 1; i < numbers.Length; i++)
+    {
+        if (numbers[i] < min)
+        {
+            min = numbers[i];
+        }
+    }
+
+    return min;
+}
+
+int FindIndex(int[] numbers, int target)
+{
+    for (int i = 0; i < numbers.Length; i++)
+    {
+        if (numbers[i] == target)
+        {
+            return i;
+        }
+    }
+
+    return -1;
+}
+------
+double CalculateAverage(int[] numbers)
+{
+    int sum = SumArray(numbers);
+    return (double)sum / numbers.Length;
+}
+------
+19.
+Console.Write("Введите строку: ");
+string text = Console.ReadLine() ?? "";
+
+Console.WriteLine();
+Console.WriteLine(">>> Анализ строки <<<");
+Console.WriteLine();
+Console.WriteLine($"Исходная строка: [{text}]");
+Console.WriteLine($"Длина: {text.Length}");
+Console.WriteLine($"Букв: {CountLetters(text)}");
+Console.WriteLine($"Цифр: {CountDigits(text)}");
+Console.WriteLine($"Пробелов: {CountCharacter(text, ' ')}");
+Console.WriteLine($"Слов: {CountWords(text)}");
+Console.WriteLine($"Без пробелов по краям: [{text.Trim()}]");
+Console.WriteLine($"Верхний регистр: [{text.ToUpper()}]");
+Console.WriteLine($"Замена пробелов: [{text.Replace(' ', '_')}]");
+Console.WriteLine();
+
+Console.Write("Введите один символ для поиска: ");
+char target = Convert.ToChar(Console.ReadLine());
+int foundIndex = FindCharacterIndex(text, target);
+
+if (foundIndex == -1)
+{
+    Console.WriteLine("Символ не найден");
+}
+else
+{
+    Console.WriteLine($"Первый индекс: {foundIndex}");
+}
+
+int CountCharacter(string text, char target)
+{
+    int count = 0;
+
+    foreach (char symbol in text)
+    {
+        if (symbol == target)
+        {
+            count++;
+        }
+    }
+
+    return count;
+}
+
+int CountDigits(string text)
+{
+    int count = 0;
+
+    foreach (char symbol in text)
+    {
+        if (char.IsDigit(symbol))
+        {
+            count++;
+        }
+    }
+
+    return count;
+}
+
+int CountLetters(string text)
+{
+    int count = 0;
+
+    foreach (char symbol in text)
+    {
+        if (char.IsLetter(symbol))
+        {
+            count++;
+        }
+    }
+
+    return count;
+}
+
+int FindCharacterIndex(string text, char target)
+{
+    for (int i = 0; i < text.Length; i++)
+    {
+        if (text[i] == target)
+        {
+            return i;
+        }
+    }
+
+    return -1;
+}
+
+int CountWords(string text)
+{
+    string[] words = text.Split(' ', StringSplitOptions.RemoveEmptyEntries);
+    return words.Length;
+}
+------
+int CountVowels(string text)
+{
+    int count = 0;
+
+    foreach (char symbol in text)
+    {
+        char lower = char.ToLowerInvariant(symbol);
+        if (lower == 'а' || lower == 'е' || lower == 'ё' || lower == 'и' || lower == 'о' ||
+            lower == 'у' || lower == 'ы' || lower == 'э' || lower == 'ю' || lower == 'я')
+        {
+            count++;
+        }
+    }
+
+    return count;
+}
+------
+21.
+
+using System.Collections.Generic;
+
+Console.Write("Сколько задач добавить сначала: ");
+int count = Convert.ToInt32(Console.ReadLine());
+
+List<string> tasks = new List<string>();
+
+for (int i = 0; i < count; i++)
+{
+    Console.Write($"Задача {i + 1}: ");
+    string title = Console.ReadLine() ?? "";
+    tasks.Add(title);
+}
+
+// 1. Вывод исходного списка
+Console.WriteLine();
+PrintTasks(tasks);
+Console.WriteLine();
+
+// 2. Добавление новой задачи в конец
+Console.Write("Новая задача для добавления в конец: ");
+string newTask = Console.ReadLine() ?? "";
+tasks.Add(newTask);
+Console.WriteLine("Задача добавлена");
+Console.WriteLine();
+
+// 3. Вставка задачи по индексу
+Console.Write("Задача для вставки: ");
+string insertTitle = Console.ReadLine() ?? "";
+Console.Write("Индекс вставки: ");
+int insertIndex = Convert.ToInt32(Console.ReadLine());
+
+if (InsertTaskSafe(tasks, insertIndex, insertTitle))
+{
+    Console.WriteLine("Задача вставлена");
+}
+else
+{
+    Console.WriteLine("Недопустимый индекс вставки");
+}
+Console.WriteLine();
+
+// 4. Удаление задачи по названию
+Console.Write("Название для удаления: ");
+string removeTitle = Console.ReadLine() ?? "";
+
+if (tasks.Remove(removeTitle))
+{
+    Console.WriteLine("Первое совпадение удалено");
+}
+else
+{
+    Console.WriteLine("Задача не найдена");
+}
+Console.WriteLine();
+
+// 5. Удаление задачи по индексу
+Console.Write("Индекс для удаления: ");
+int removeIndex = Convert.ToInt32(Console.ReadLine());
+
+if (RemoveTaskAtSafe(tasks, removeIndex))
+{
+    Console.WriteLine("Задача по индексу удалена");
+}
+else
+{
+    Console.WriteLine("Недопустимый индекс удаления");
+}
+Console.WriteLine();
+
+// 6. Поиск задачи
+Console.Write("Название для поиска: ");
+string searchTitle = Console.ReadLine() ?? "";
+int foundIndex = tasks.IndexOf(searchTitle);
+
+if (foundIndex == -1)
+{
+    Console.WriteLine("Задача не найдена");
+}
+else
+{
+    Console.WriteLine($"Первый индекс: {foundIndex}");
+}
+Console.WriteLine();
+
+// 7. Итоговый вывод
+Console.WriteLine(">>> Итоговый список дел <<<");
+Console.WriteLine();
+Console.WriteLine($"Количество задач: {tasks.Count}");
+PrintTasks(tasks);
+
+
+
+bool InsertTaskSafe(List<string> tasks, int index, string title)
+{
+    if (index < 0 || index > tasks.Count)
+    {
+        return false;
+    }
+
+    tasks.Insert(index, title);
+    return true;
+}
+
+bool RemoveTaskAtSafe(List<string> tasks, int index)
+{
+    if (index < 0 || index >= tasks.Count)
+    {
+        return false;
+    }
+
+    tasks.RemoveAt(index);
+    return true;
+}
+
+void PrintTasks(List<string> tasks)
+{
+    if (tasks.Count == 0)
+    {
+        Console.WriteLine("Список пуст");
+        return;
+    }
+
+    for (int i = 0; i < tasks.Count; i++)
+    {
+        Console.WriteLine($"{i}: {tasks[i]}");
+    }
+}
+-----
+// Вызов в основном коде:
+Console.WriteLine();
+Console.Write("Введите название задачи для подсчёта совпадений: ");
+string countTitle = Console.ReadLine() ?? "";
+Console.WriteLine($"Количество совпадений: {CountTask(tasks, countTitle)}");
+
+// Метод внизу файла:
+int CountTask(List<string> tasks, string title)
+{
+    int count = 0;
+
+    foreach (string task in tasks)
+    {
+        if (task == title)
+        {
+            count++;
+        }
+    }
+
+    return count;
