@@ -1687,3 +1687,653 @@ int CountTask(List<string> tasks, string title)
     }
 
     return count;
+
+------
+22.
+
+• Пункт 3:
+	• Ошибка: Метод repeated.Add("код", 2); выбрасывает исключение, так как ключ "код" уже есть в словаре
+	• Исправление: Изменить значение по ключу через квадратные скобки: repeated["код"] = 2;.
+• Пункт 4:
+	• Ошибка: Прямое обращение checkedWords["план"] вызывает исключение KeyNotFoundException, если ключа нет.
+	• Исправление: Использовать безопасную проверку через if (checkedWords.TryGetValue("план", out int count)).
+• Пункт 5:
+	• Ошибка: В первой строке вывода вместо длины исходного массива используется размер множества (unique.Count), из-за чего оба числа равны 2.
+	• Исправление: В первой строке вывести words.Length.
+• Пункт 6:
+	• Ошибка: Присваивание frequencies[word] = 1; каждый раз перезаписывает счётчик единицей вместо прибавления.
+	• Исправление: Проверять наличие ключа через TryGetValue и увеличивать текущее значение на 1 (frequencies[word] = count + 1;).
+
+
+
+------
+
+using System.Collections.Generic;
+
+// 1. Начальное множество исключений
+HashSet<string> excludedWords = new HashSet<string> { "и", "в", "на" };
+
+// 2. Добавление исключения
+Console.Write("Слово для добавления в исключения: ");
+string addWordInput = (Console.ReadLine() ?? "").Trim().ToLowerInvariant();
+
+if (excludedWords.Add(addWordInput))
+{
+    Console.WriteLine("Исключение добавлено");
+}
+else
+{
+    Console.WriteLine("Такое исключение уже есть");
+}
+
+// 3. Удаление исключения
+Console.Write("Слово для удаления из исключений: ");
+string removeWordInput = (Console.ReadLine() ?? "").Trim().ToLowerInvariant();
+
+if (excludedWords.Remove(removeWordInput))
+{
+    Console.WriteLine("Исключение удалено");
+}
+else
+{
+    Console.WriteLine("Такого исключения нет");
+}
+
+Console.WriteLine($"Количество исключений: {excludedWords.Count}");
+Console.WriteLine();
+
+// 4. Ввод и разделение исходной строки
+Console.Write("Введите текст: ");
+string text = Console.ReadLine() ?? "";
+
+string[] words = text.ToLowerInvariant()
+    .Split(' ', StringSplitOptions.RemoveEmptyEntries);
+
+// 5. Подсчёт частот учтённых слов
+Dictionary<string, int> frequencies = new Dictionary<string, int>();
+
+foreach (string word in words)
+{
+    if (!excludedWords.Contains(word))
+    {
+        AddWord(frequencies, word);
+    }
+}
+
+// 6. Вывод статистики и частот
+int totalWords = words.Length;
+int countedWords = SumFrequencies(frequencies);
+int skippedWords = totalWords - countedWords;
+
+Console.WriteLine();
+Console.WriteLine(">>> Анализ слов <<<");
+Console.WriteLine();
+Console.WriteLine($"Исходная строка: [{text}]");
+Console.WriteLine($"Всего слов: {totalWords}");
+Console.WriteLine($"Пропущено слов: {skippedWords}");
+Console.WriteLine($"Учтено слов: {countedWords}");
+Console.WriteLine($"Разных учтённых слов: {frequencies.Count}");
+Console.WriteLine();
+Console.WriteLine("Частоты слов:");
+PrintFrequencies(frequencies);
+Console.WriteLine();
+
+// 7. Поиск слова в словаре
+Console.Write("Слово для поиска: ");
+string searchWord = (Console.ReadLine() ?? "").Trim().ToLowerInvariant();
+
+if (frequencies.TryGetValue(searchWord, out int occurrences))
+{
+    Console.WriteLine($"Количество вхождений: {occurrences}");
+}
+else
+{
+    Console.WriteLine("Слово не найдено");
+}
+
+
+
+void PrintFrequencies(Dictionary<string, int> frequencies)
+{
+    if (frequencies.Count == 0)
+    {
+        Console.WriteLine("Нет слов для анализа");
+        return;
+    }
+
+    foreach (KeyValuePair<string, int> entry in frequencies)
+    {
+        Console.WriteLine($"{entry.Key}: {entry.Value}");
+    }
+}
+
+void AddWord(Dictionary<string, int> frequencies, string word)
+{
+    if (frequencies.TryGetValue(word, out int count))
+    {
+        frequencies[word] = count + 1;
+    }
+    else
+    {
+        frequencies.Add(word, 1);
+    }
+}
+
+int SumFrequencies(Dictionary<string, int> frequencies)
+{
+    int total = 0;
+
+    foreach (int count in frequencies.Values)
+    {
+        total += count;
+    }
+
+    return total;
+}
+------
+
+Console.WriteLine();
+Console.Write("Введите минимальную частоту (limit): ");
+int limit = Convert.ToInt32(Console.ReadLine());
+Console.WriteLine($"Количество разных слов с частотой не меньше {limit}: {CountFrequentWords(frequencies, limit)}");
+
+
+int CountFrequentWords(Dictionary<string, int> frequencies, int limit)
+{
+    int count = 0;
+
+    foreach (int frequency in frequencies.Values)
+    {
+        if (frequency >= limit)
+        {
+            count++;
+        }
+    }
+
+    return count;
+}
+------
+25.
+• Пункт 3:
+	• Ошибка: Вызов int.Parse() находится до блока try, поэтому при вводе текста программа аварийно завершается до того, как управление дойдёт до catch
+	• Исправление: Перенести запрос и int.Parse() внутрь блока try
+• Пункт 5:
+	• Ошибка: scores.Add(score); выполняется раньше проверки if (score < 0 || score > 100), поэтому некорректное значение успевает попасть в список до выброса исключения.
+	• Исправление: Поставить проверку if и throw перед вызовом scores.Add(score);
+• Пункт 7:
+	• Ошибка: Возвращаемое значение bool от int.TryParse() не проверяется, поэтому при неудаче переменная number получает значение по умолчанию 0, и программа выводит его как корректное
+	• Исправление: Поместить вызов в условие if (int.TryParse(input, out int number)) и выводить ошибку в ветке else
+-------
+using System.Collections.Generic;
+
+int count = ReadCount();
+List<int> scores = new List<int>();
+int errors = 0;
+
+while (scores.Count < count)
+{
+    try
+    {
+        Console.Write($"Результат {scores.Count + 1}: ");
+        int score = int.Parse(Console.ReadLine() ?? "");
+        AddScore(scores, score);
+        Console.WriteLine("Результат сохранён");
+    }
+    catch (FormatException)
+    {
+        errors++;
+        Console.WriteLine("Ошибка: введите целое число");
+    }
+    catch (OverflowException)
+    {
+        errors++;
+        Console.WriteLine("Ошибка: число вне диапазона int");
+    }
+    catch (ArgumentOutOfRangeException)
+    {
+        errors++;
+        Console.WriteLine("Ошибка: результат должен быть от 0 до 100");
+    }
+    finally
+    {
+        Console.WriteLine("Попытка ввода завершена");
+    }
+}
+
+Console.WriteLine();
+Console.WriteLine(">>> Итоги ввода <<<");
+Console.WriteLine();
+Console.WriteLine($"Сохранено результатов: {scores.Count}");
+Console.WriteLine($"Ошибок ввода результатов: {errors}");
+Console.WriteLine("Результаты:");
+
+if (scores.Count == 0)
+{
+    Console.WriteLine("Список пуст");
+    Console.WriteLine("Сумма: 0");
+    Console.WriteLine("Среднее не вычисляется: список пуст");
+}
+else
+{
+    for (int i = 0; i < scores.Count; i++)
+    {
+        Console.WriteLine($"{i}: {scores[i]}");
+    }
+
+    int sum = SumScores(scores);
+    double average = (double)sum / scores.Count;
+
+    Console.WriteLine($"Сумма: {sum}");
+    Console.WriteLine($"Среднее: {average}");
+}
+
+
+
+int ReadCount()
+{
+    while (true)
+    {
+        Console.Write("Сколько результатов сохранить (0–10): ");
+        string input = Console.ReadLine() ?? "";
+
+        if (int.TryParse(input, out int count) && count >= 0 && count <= 10)
+        {
+            return count;
+        }
+
+        Console.WriteLine("Введите целое число от 0 до 10");
+    }
+}
+
+void AddScore(List<int> scores, int score)
+{
+    if (score < 0 || score > 100)
+    {
+        throw new ArgumentOutOfRangeException(
+            nameof(score), "Результат должен быть от 0 до 100");
+    }
+
+    scores.Add(score);
+}
+
+int SumScores(List<int> scores)
+{
+    int sum = 0;
+
+    foreach (int score in scores)
+    {
+        sum += score;
+    }
+
+    return sum;
+}
+------
+1. С какой строки продолжается выполнение после обработанного исключения?
+	• Ответ: Программа продолжает работу со следующей строки после всей конструкции try-catch-finally, пропуская оставшиеся команды внутри блока try после места возникновения ошибки
+2. Для чего нужен finally и почему он не заменяет catch?
+	• Ответ: Блок finally нужен для выполнения обязательных завершающих действий в любом случае была ошибка или нет. Он не заменяет catch, так как не перехватывает и не обезвреживает само исключение.
+3. Когда удобнее использовать TryParse вместо Parse с обработкой исключения?
+	• Ответ: TryParse удобнее применять при обычном пользовательском вводе, когда опечатки или некорректные числа ситуация, которую проще проверить через обычное условие if, не создавая лишней нагрузки от генерации
+------
+
+try
+{
+    double average = CalculateAverage(scores);
+    Console.WriteLine($"Среднее: {average}");
+}
+catch (InvalidOperationException)
+{
+    Console.WriteLine("Среднее не вычисляется: список пуст");
+}
+
+double CalculateAverage(List<int> scores)
+{
+    if (scores.Count == 0)
+    {
+        throw new InvalidOperationException("Список пуст");
+    }
+
+    int sum = SumScores(scores);
+    return (double)sum / scores.Count;
+}
+------
+26.
+• Пункт 4:
+	• Ошибка: Второй вызов File.WriteAllText(...) перезаписывает файл целиком, стирая "Запись 1"
+	• Исправление: Заменить второй вызов на добавление в конец файла: File.AppendAllText(historyExamplePath, "Запись 2" + Environment.NewLine, Encoding.UTF8);
+• Пункт 5:
+	• Ошибка: Вызов int.Parse(line) выбрасывает исключение на строках вроде "abc" или "" и прерывает весь цикл
+	• Исправление: Заменить на безопасную проверку через if (int.TryParse(line, out int score) && score >= 0 && score <= 100)
+------
+using System.Collections.Generic;
+using System.IO;
+using System.Text;
+
+string dataDirectory = "data";
+string inputPath = Path.Combine(dataDirectory, "scores.txt");
+string reportPath = Path.Combine(dataDirectory, "report.txt");
+string historyPath = Path.Combine(dataDirectory, "history.txt");
+
+try
+{
+    Directory.CreateDirectory(dataDirectory);
+    Console.WriteLine($"Входной файл: {Path.GetFullPath(inputPath)}");
+
+    if (!File.Exists(inputPath))
+    {
+        Console.WriteLine("Входной файл не найден или недоступен");
+        return;
+    }
+
+    string[] lines = File.ReadAllLines(inputPath, Encoding.UTF8);
+    List<int> scores = ParseScores(lines);
+    int skipped = lines.Length - scores.Count;
+    List<string> report = BuildReport(scores, skipped);
+
+    File.WriteAllLines(reportPath, report, Encoding.UTF8);
+
+    string historyEntry = $"Сохранено: {scores.Count}; пропущено: {skipped}; сумма: {SumScores(scores)}";
+    File.AppendAllText(historyPath, historyEntry + Environment.NewLine, Encoding.UTF8);
+
+    Console.WriteLine(">>> Отчёт по файлу <<<");
+
+    foreach (string line in report)
+    {
+        Console.WriteLine(line);
+    }
+
+    Console.WriteLine($"Отчёт сохранён: {Path.GetFullPath(reportPath)}");
+    Console.WriteLine($"История дополнена: {Path.GetFullPath(historyPath)}");
+}
+catch (FileNotFoundException)
+{
+    Console.WriteLine("Файл для чтения не найден");
+}
+catch (UnauthorizedAccessException)
+{
+    Console.WriteLine("Нет доступа к файлу или папке");
+}
+catch (IOException)
+{
+    Console.WriteLine("Ошибка чтения или записи файла");
+}
+
+
+
+List<int> ParseScores(string[] lines)
+{
+    List<int> scores = new List<int>();
+
+    foreach (string line in lines)
+    {
+        if (int.TryParse(line, out int score) && score >= 0 && score <= 100)
+        {
+            scores.Add(score);
+        }
+    }
+
+    return scores;
+}
+
+int SumScores(List<int> scores)
+{
+    int sum = 0;
+
+    foreach (int score in scores)
+    {
+        sum += score;
+    }
+
+    return sum;
+}
+
+List<string> BuildReport(List<int> scores, int skipped)
+{
+    List<string> report = new List<string>();
+    int sum = SumScores(scores);
+
+    report.Add($"Сохранено результатов: {scores.Count}");
+    report.Add($"Пропущено строк: {skipped}");
+    report.Add($"Сумма: {sum}");
+
+    if (scores.Count == 0)
+    {
+        report.Add("Среднее не вычисляется: список пуст");
+        report.Add("Результаты:");
+        report.Add("Список пуст");
+    }
+    else
+    {
+        double average = (double)sum / scores.Count;
+        report.Add($"Среднее: {average}");
+        report.Add("Результаты:");
+
+        foreach (int score in scores)
+        {
+            report.Add(score.ToString());
+        }
+    }
+
+    return report;
+}
+------
+1. От какой папки отсчитывается относительный путь?
+	• Ответ: Относительный путь отсчитывается от текущей рабочей папки, из которой запущена программа
+2. Чем отличаются WriteAllText и AppendAllText?
+	• Ответ: WriteAllText создаёт новый файл или полностью перезаписывает существующий с нуля, а AppendAllText дописывает новые данные в самый конец файла, сохраняя старое содержимое
+3. Чем ошибка чтения файла отличается от некорректной строки внутри файла?
+	• Ответ: Ошибка чтения возникает на уровне файловой системы и вызывает исключение IOException, а некорректная строка это неподходящий текст внутри успешно открытого файла, который отсеивается проверкой TryParse
+------
+string validScoresPath = Path.Combine(dataDirectory, "valid-scores.txt");
+SaveValidScores(validScoresPath, scores);
+
+void SaveValidScores(string path, List<int> scores)
+{
+    List<string> validLines = new List<string>();
+
+    foreach (int score in scores)
+    {
+        validLines.Add(score.ToString());
+    }
+
+    File.WriteAllLines(path, validLines, Encoding.UTF8);
+}
+------
+27.
+• Пункт 2;
+	• Ошибка: Использованы одинарные кавычки 'анна' вместо двойных и оставлена лишняя запятая после последнего элемента 90
+	• Исправление: {"анна": 80, "борис": 90}
+• Пункт 5:
+	• Ошибка: Вызов resultsExample.ToString() возвращает только системное имя типа коллекции, а не её данные
+	• Исправление: Использовать JsonSerializer.Serialize(resultsExample)
+• Пункт 7:
+	• Ошибка: В блоке catch (JsonException) создаётся пустой словарь, а затем после блока try-catch он сохраняется в файл, уничтожая исходные данные с опечаткой
+	• Исправление: Внутри catch (JsonException) вывести сообщение "Ошибка JSON: журнал не изменён" и сразу завершить работу через return;
+------
+using System.Collections.Generic;
+using System.IO;
+using System.Text;
+using System.Text.Json;
+
+string dataDirectory = "data";
+string path = Path.Combine(dataDirectory, "results.json");
+
+try
+{
+    Directory.CreateDirectory(dataDirectory);
+    Dictionary<string, int> results;
+
+    try
+    {
+        results = LoadResults(path);
+    }
+    catch (FileNotFoundException)
+    {
+        results = new Dictionary<string, int>();
+        Console.WriteLine("Файл журнала отсутствует. Создан новый журнал в памяти");
+    }
+
+    Console.WriteLine($"Загружено участников: {results.Count}");
+    PrintResults(results);
+    Console.WriteLine();
+    Console.Write("Имя для добавления или обновления: ");
+    string addName = (Console.ReadLine() ?? "").Trim().ToLowerInvariant();
+    int score = ReadScore();
+
+    if (results.ContainsKey(addName))
+    {
+        results[addName] = score;
+        Console.WriteLine("Результат обновлён");
+    }
+    else
+    {
+        results[addName] = score;
+        Console.WriteLine("Участник добавлен");
+    }
+    Console.WriteLine();
+    Console.Write("Имя для удаления: ");
+    string removeName = (Console.ReadLine() ?? "").Trim().ToLowerInvariant();
+
+    if (results.Remove(removeName))
+    {
+        Console.WriteLine("Участник удалён");
+    }
+    else
+    {
+        Console.WriteLine("Участник не найден");
+    }
+    Console.WriteLine();
+    Console.Write("Имя для поиска: ");
+    string searchName = (Console.ReadLine() ?? "").Trim().ToLowerInvariant();
+
+    if (results.TryGetValue(searchName, out int foundScore))
+    {
+        Console.WriteLine($"Результат: {foundScore}");
+    }
+    else
+    {
+        Console.WriteLine("Участник не найден");
+    }
+    Console.WriteLine();
+    SaveResults(path, results);
+    Dictionary<string, int> restored = LoadResults(path);
+
+    Console.WriteLine(">>> Журнал после чтения из файла <<<");
+    Console.WriteLine($"Количество участников: {restored.Count}");
+    PrintResults(restored);
+    Console.WriteLine($"Журнал сохранён: {Path.GetFullPath(path)}");
+}
+catch (JsonException)
+{
+    Console.WriteLine("Ошибка JSON: проверьте содержимое журнала");
+}
+catch (InvalidDataException)
+{
+    Console.WriteLine("Недопустимые данные журнала: проверьте имена и диапазон 0–100");
+}
+catch (FileNotFoundException)
+{
+    Console.WriteLine("Файл не найден при повторном чтении журнала");
+}
+catch (UnauthorizedAccessException)
+{
+    Console.WriteLine("Нет доступа к файлу или папке");
+}
+catch (IOException)
+{
+    Console.WriteLine("Ошибка чтения или записи файла");
+}
+
+
+
+int ReadScore()
+{
+    while (true)
+    {
+        Console.Write("Результат (0–100): ");
+        string input = Console.ReadLine() ?? "";
+
+        if (int.TryParse(input, out int score) && score >= 0 && score <= 100)
+        {
+            return score;
+        }
+
+        Console.WriteLine("Введите целое число от 0 до 100");
+    }
+}
+
+void PrintResults(Dictionary<string, int> results)
+{
+    if (results.Count == 0)
+    {
+        Console.WriteLine("Журнал пуст");
+        return;
+    }
+
+    foreach (KeyValuePair<string, int> entry in results)
+    {
+        Console.WriteLine($"{entry.Key}: {entry.Value}");
+    }
+}
+
+void SaveResults(string path, Dictionary<string, int> results)
+{
+    JsonSerializerOptions options = new JsonSerializerOptions
+    {
+        WriteIndented = true
+    };
+
+    string json = JsonSerializer.Serialize(results, options);
+    File.WriteAllText(path, json, Encoding.UTF8);
+}
+
+Dictionary<string, int> LoadResults(string path)
+{
+    string json = File.ReadAllText(path, Encoding.UTF8);
+
+    Dictionary<string, int> results =
+        JsonSerializer.Deserialize<Dictionary<string, int>>(json)
+        ?? throw new JsonException("Ожидается объект результатов, а не null");
+
+    foreach (KeyValuePair<string, int> entry in results)
+    {
+        if (entry.Key.Length == 0 ||
+            entry.Key != entry.Key.Trim().ToLowerInvariant() ||
+            entry.Value < 0 || entry.Value > 100)
+        {
+            throw new InvalidDataException("Недопустимое имя или результат в журнале");
+        }
+    }
+
+    return results;
+}
+------
+1. Чем сериализация отличается от записи файла?
+	• Ответ: Сериализация преобразует объекты и коллекции программы в текстовую строку формата JSON в памяти, а запись файла сохраняет эту готовую строку на диск по указанному пути
+2. Почему {}, [] и null нельзя считать одинаковым пустым журналом?
+	• Ответ: {} - это пустой JSON-объект (подходит для словаря), [] - пустой JSON-массив, а null означает полное отсутствие какого-либо объекта, что вызывает ошибку при ожидании коллекции
+3. Почему после ошибки чтения JSON нельзя сразу сохранять пустой словарь в тот же файл?
+	• Ответ: Перезапись файла пустым словарём безвозвратно удалит данные пользователя, которые могли сохраниться в файле, если в нём просто была допущена небольшая синтаксическая опечатка
+------
+Console.WriteLine();
+Console.Write("Введите минимальный результат для отбора (0–100): ");
+int limit = Convert.ToInt32(Console.ReadLine());
+Dictionary<string, int> selected = SelectResults(restored, limit);
+string selectedPath = Path.Combine(dataDirectory, "selected-results.json");
+SaveResults(selectedPath, selected);
+Console.WriteLine($"Отобранные результаты сохранены: {Path.GetFullPath(selectedPath)}");
+Dictionary<string, int> SelectResults(Dictionary<string, int> results, int limit)
+{
+    Dictionary<string, int> selected = new Dictionary<string, int>();
+
+    foreach (KeyValuePair<string, int> entry in results)
+    {
+        if (entry.Value >= limit)
+        {
+            selected.Add(entry.Key, entry.Value);
+        }
+    }
+
+    return selected;
+}
+------
